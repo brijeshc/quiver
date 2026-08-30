@@ -92,6 +92,7 @@ Install a wrapper and its core together; a wrapper without its core fails visibl
 | [`/perf`](skills/perf/SKILL.md) | something is slow | Profile → fix the proven bottleneck → before/after numbers |
 | [`/refactor`](skills/refactor/SKILL.md) | structure blocks the next feature | Behavior-preserving steps, tests green after every one |
 | [`/readable`](skills/readable/SKILL.md) | code works but humans struggle | Naming/structure/comment pass, behavior untouched |
+| [`/readable-prose`](skills/readable-prose/SKILL.md) | text is structurally fine but reads as machine-written | Voice-only rewrite against golden files; structure and facts untouched |
 | [`/simply-explained`](skills/simply-explained/SKILL.md) | anything needs explaining | Plain words, one analogy, one mermaid diagram, exportable to markdown |
 | [`/document`](skills/document/SKILL.md) | docs are missing or stale | READMEs/API docs/docstrings/ADRs for a named reader, examples executed |
 | [`/api-design`](skills/api-design/SKILL.md) | designing any interface others call | Caller-first design: example code → contract → evolution plan |
