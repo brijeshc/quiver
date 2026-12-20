@@ -9,6 +9,7 @@ argument-hint: "[file to rewrite]"
 Target: **$ARGUMENTS**.
 
 Voice only. Structure, headers, bold, bullets, section order, and every factual claim survive untouched.
+Text that is unclear or wordy, not just machine-voiced, goes to `/plain-words`; the words on a screen go to `/ui-copy`.
 
 ## 1. Load the standard
 

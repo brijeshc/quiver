@@ -2,7 +2,7 @@
 
 **A curated quiver of skills for Claude Code. Every arrow has a purpose.**
 
-Quiver is a set of 31 sharply-scoped, composable skills that make Claude Code interview like a senior engineer, audit like a skeptic, debug like a scientist, and design like it has taste.
+Quiver is a set of 38 sharply-scoped, composable skills that make Claude Code interview like a senior engineer, audit like a skeptic, debug like a scientist, write like a plain-spoken person, and design like it has taste.
 Version 2.0 rebuilds the whole collection on a strict authoring contract: shared procedure cores, thin domain wrappers, and a no-op test that deletes every sentence that doesn't change the agent's behavior.
 
 ```text
@@ -53,12 +53,13 @@ Manual `git clone` + copy, subset rules, and troubleshooting: see **[docs/INSTAL
 
 ## The architecture: cores + wrappers
 
-Two **core** skills hold the procedures; thin **wrappers** point a domain lens at them.
+Three **core** skills hold the procedures; thin **wrappers** point a domain lens at them.
 
 | Core | The loop | Its wrappers |
 |---|---|---|
 | [`interviewing`](skills/interviewing/SKILL.md) | one question at a time → saturation → deliverable | `ask-me`, `design-discussion` |
 | [`auditing`](skills/auditing/SKILL.md) | scope → hunt → verify → report | `security-audit`, `design-audit`, `ux-audit`, `a11y-audit` |
+| [`plain-words`](skills/plain-words/SKILL.md) | name the reader → pin the facts → write → read it as the reader → check the facts survived | `ui-copy` |
 
 A wrapper is ~100 words: "run the core with this lens, produce this deliverable."
 Its checklist lives in a `lens.md` beside it.
@@ -82,17 +83,28 @@ Install a wrapper and its core together; a wrapper without its core fails visibl
 | [`/ux-audit`](skills/ux-audit/SKILL.md) | users say it's hard to use | Flow walk: the moments users are confused, blocked, or misled |
 | [`/a11y-audit`](skills/a11y-audit/SKILL.md) | building or auditing any UI | WCAG 2.2 AA pass: keyboard walk, semantics, contrast computed not eyeballed |
 
+### Words - say it plainly
+
+| Skill | Draw it when… | What you get |
+|---|---|---|
+| [`/plain-words`](skills/plain-words/SKILL.md) | a report, summary, proposal, or message is wordy, vague, or needs a second read | One idea per sentence, a named actor, every number saying what it counts; facts checked after the rewrite |
+| [`/ui-copy`](skills/ui-copy/SKILL.md) | writing or fixing the words on a screen | Labels, buttons, dialogs, and errors that each say one plain thing; an element instead of a sentence where one will do |
+| [`/readable-prose`](skills/readable-prose/SKILL.md) | an article is clear but reads as machine-written | Voice-only rewrite against golden files; structure and facts untouched |
+
 ### Workflow - build, verify, ship
 
 | Skill | Draw it when… | What you get |
 |---|---|---|
-| [`/deep-review`](skills/deep-review/SKILL.md) | a diff/branch/PR needs judgment before merge | Real bugs with evidence and severity, never style nitpicks |
+| [`/research`](skills/research/SKILL.md) | facts are missing before a decision or a build | One findings document: every claim sourced and labelled found, inferred, or unknown |
+| [`/deep-review`](skills/deep-review/SKILL.md) | a diff/branch/PR needs judgment before merge | Real bugs with evidence and severity, never style nitpicks; large changes sliced across independent reviewers; a fix round that verifies before it fixes |
+| [`/visual-check`](skills/visual-check/SKILL.md) | a screen was built or changed | A browser pass with real data, every state, two widths; defects fixed, not listed |
+| [`/feedback-round`](skills/feedback-round/SKILL.md) | someone hands over a batch of notes or screenshots | Every note grouped by cause, fixed, checked in the real thing, and answered one by one |
+| [`/data-fix`](skills/data-fix/SKILL.md) | stored data is wrong and must be corrected once | A rehearsed script with dry run, backup, rollback, and verify; a person runs it |
 | [`/root-cause`](skills/root-cause/SKILL.md) | something is broken or flaky | Reproduce → isolate → prove → fix + regression test |
 | [`/write-tests`](skills/write-tests/SKILL.md) | coverage is missing or hollow | Behavior-focused tests that survive refactoring, run and shown passing |
 | [`/perf`](skills/perf/SKILL.md) | something is slow | Profile → fix the proven bottleneck → before/after numbers |
 | [`/refactor`](skills/refactor/SKILL.md) | structure blocks the next feature | Behavior-preserving steps, tests green after every one |
 | [`/readable`](skills/readable/SKILL.md) | code works but humans struggle | Naming/structure/comment pass, behavior untouched |
-| [`/readable-prose`](skills/readable-prose/SKILL.md) | text is structurally fine but reads as machine-written | Voice-only rewrite against golden files; structure and facts untouched |
 | [`/simply-explained`](skills/simply-explained/SKILL.md) | anything needs explaining | Plain words, one analogy, one mermaid diagram, exportable to markdown |
 | [`/document`](skills/document/SKILL.md) | docs are missing or stale | READMEs/API docs/docstrings/ADRs for a named reader, examples executed |
 | [`/api-design`](skills/api-design/SKILL.md) | designing any interface others call | Caller-first design: example code → contract → evolution plan |
@@ -131,7 +143,7 @@ Two ways a skill fires:
 1. **You invoke it:** type `/readable src/billing/` - explicit, with optional arguments.
 2. **Claude invokes it:** say *"this function is impossible to follow"* and Claude loads `readable` on its own.
 
-Six Quiver skills are deliberately **manual-only** (`/ask-me`, `/design-discussion`, `/ship`, `/handoff`, `/to-issues`, `/to-prd`) - interviews, commits, and published artifacts happen on your schedule, never Claude's.
+Seven Quiver skills are deliberately **manual-only** (`/ask-me`, `/design-discussion`, `/ship`, `/handoff`, `/to-issues`, `/to-prd`, `/data-fix`) - interviews, commits, published artifacts, and data corrections happen on your schedule, never Claude's.
 
 Skills compose. A typical feature, end to end:
 
@@ -141,6 +153,7 @@ Skills compose. A typical feature, end to end:
 /to-issues                          → 4 vertical slices
   …build against the spec…
 /write-tests                        → behavior coverage, run green
+/visual-check                       → every state at two widths
 /deep-review                        → 1 blocker found and fixed
 /ship pr                            → atomic commits + reviewable PR
 ```
@@ -165,7 +178,7 @@ That's a rule in the authoring contract, not a coincidence.
 
 **Can I install just one skill?**
 Standalone skills (workflow, design, meta): yes, copy the folder.
-Wrappers need their core too: `ask-me`/`design-discussion` need `interviewing`; the four `*-audit` skills need `auditing`.
+Wrappers need their core too: `ask-me`/`design-discussion` need `interviewing`; the four `*-audit` skills need `auditing`; `ui-copy` needs `plain-words`.
 The pairs are listed in [docs/INSTALL.md](docs/INSTALL.md).
 
 **What happened to `/harden` and `/a11y`?**

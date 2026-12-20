@@ -10,7 +10,7 @@ Genuinely unsure which arrow? Ask the quiver itself: `/which-arrow migrate our c
 
 Both are fine.
 Type the slash command when you want a specific procedure; talk normally when you want Claude to choose.
-Exception: `/ask-me`, `/design-discussion`, `/ship`, `/handoff`, `/to-issues`, and `/to-prd` only fire when **you** type them - interviews, commits, and published artifacts happen on your schedule, never Claude's.
+Exception: `/ask-me`, `/design-discussion`, `/ship`, `/handoff`, `/to-issues`, `/to-prd`, and `/data-fix` only fire when **you** type them - interviews, commits, published artifacts, and data corrections happen on your schedule, never Claude's.
 
 ## Arguments
 
@@ -20,6 +20,8 @@ Everything after the skill name is the skill's input:
 /ask-me a CSV import feature for the admin panel
 /design-discussion event sourcing vs CRUD for orders
 /deep-review PR 142
+/ui-copy the invite dialog
+/feedback-round docs/review-notes/
 /security-audit src/api/
 /simply-explained the auth middleware, for a new hire
 /design-mood trustworthy   the onboarding flow for the loans app
@@ -34,6 +36,7 @@ No argument? Each skill has a sensible default - review and audit skills target 
 |---|---|
 | "I want to build…" (anything fuzzy) | `/ask-me` first. Always. The spec pays for itself in the first avoided rewrite |
 | "Should we use X or Y?" (architecture) | `/design-discussion` - sparring + an ADR per decision |
+| "What do we actually know about X?" | `/research` - one sourced findings document, nothing guessed |
 | Code is written, about to merge | `/deep-review` (bugs) → `/readable` (humans) - in that order |
 | "It's broken / flaky / works on my machine" | `/root-cause` - it refuses to patch symptoms |
 | "It's slow" | `/perf` - it refuses to optimize without measuring |
@@ -41,6 +44,11 @@ No argument? Each skill has a sensible default - review and audit skills target 
 | "What should we improve structurally?" | `/design-audit` - findings ranked by leverage |
 | Touching auth, input handling, going public | `/security-audit`, and `/a11y-audit` if there's a UI |
 | "Users say it's confusing" | `/ux-audit` - flow walk, friction moments |
+| The words on a screen are wordy, vague, or robotic | `/ui-copy` - one plain thing per string, elements before sentences |
+| A screen was built or changed | `/visual-check` - real browser, every state, two widths |
+| Someone sent a list of notes or annotated screenshots | `/feedback-round` - every note answered, checked in the real thing |
+| A report, summary, or proposal reads badly | `/plain-words` (unclear or wordy) or `/readable-prose` (clear but machine-voiced) |
+| The data itself is wrong | `/data-fix` - dry run, backup, rollback, verify; you run it |
 | "Explain this to me / to a PM" | `/simply-explained` - analogy + mermaid + export |
 | Interface others will call (API/lib/CLI) | `/api-design` before implementing |
 | Tests are missing or assert nothing | `/write-tests` |
@@ -69,6 +77,22 @@ No argument? Each skill has a sensible default - review and audit skills target 
 /root-cause checkout 500s when coupon is reused
   → reproduced → cause proven → fixed → regression test failing-then-passing
 /ship
+```
+
+### A round of feedback on a screen
+```text
+/feedback-round the notes folder       → ledger: every note, grouped by cause
+  answer the questions that are yours to answer
+/ui-copy the screens touched           → words rewritten where they render
+/visual-check                          → every state at two widths
+/deep-review                           → fix round, one push
+```
+
+### A report people will read
+```text
+/research what the data says about onboarding   → sourced findings
+/plain-words the report draft                   → one idea a page, numbers that say what they count
+  read the exported pages, not the source
 ```
 
 ### Legacy rescue (the order matters)

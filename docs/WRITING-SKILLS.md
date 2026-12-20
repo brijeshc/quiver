@@ -49,6 +49,7 @@ When several skills share a procedure and differ only by domain, the procedure b
 |---|---|---|
 | Interviews | `interviewing` | `ask-me`, `design-discussion` |
 | Audits | `auditing` | `security-audit`, `design-audit`, `ux-audit`, `a11y-audit` |
+| Writing | `plain-words` | `ui-copy` |
 
 ## Naming rules
 
@@ -79,6 +80,8 @@ State the deliverable in the last section of the body.
 - **Sediment**: instructions added for a one-off situation that never recurs.
 - **Sprawl**: a SKILL.md over budget; push down the ladder or split.
 - **Premature completion**: the agent stops before the deliverable; sharpen the done criteria instead of adding words.
+- **Anecdote**: a lesson written as the story of the project that taught it; write the rule, and one invented example.
+- **Unverified done**: a skill that lets the agent report from the source instead of the final form; name the form to check (the rendered page, the running app, the executed script).
 
 ## Testing a skill (all four required)
 
@@ -92,3 +95,5 @@ State the deliverable in the last section of the body.
 - Plain dashes only; the em dash is banned in every file.
 - In prose sections of markdown, one sentence per line.
 - Imperative, concrete, no hedging: "cap body line length at 65-75ch", not "keep lines reasonably short".
+- Every example in a skill is invented: never a real customer, person, product, or figure from the work that taught the rule.
+- A rule earns its place by a failure it would have prevented; a rule nobody has needed yet is sediment in advance.

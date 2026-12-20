@@ -1,7 +1,7 @@
 {
   "name": "quiver",
-  "description": "A curated quiver of composable skills for Claude Code: interviews (requirements + architecture sparring), audits (security, design, UX, a11y), deep review, debugging, testing, perf, plain-language explanations, and a full anti-generic design suite.",
-  "version": "2.0.0",
+  "description": "A curated quiver of composable skills for Claude Code: interviews (requirements + architecture sparring), audits (security, design, UX, a11y), deep review, debugging, testing, perf, plain-language explanations, plain writing for screens and reports, and a full anti-generic design suite.",
+  "version": "2.1.0",
   "author": {
     "name": "Brijesh Chandrakar"
   },
