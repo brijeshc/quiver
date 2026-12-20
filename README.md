@@ -27,19 +27,7 @@ Quiver fixes all three:
 
 ## Install in 60 seconds
 
-**Option A - npm (one cross-platform command):**
-
-```bash
-npx @brijeshc2049/quiver install          # all skills -> ~/.claude/skills  (GLOBAL, the default)
-npx @brijeshc2049/quiver install --project # -> ./.claude/skills  (this repo only, share via git)
-npx @brijeshc2049/quiver install ask-me deep-review   # just a few; required cores are pulled in
-```
-
-> **Global is the default.** Plain `install` places skills in `~/.claude/skills`, where **every** project sees them. Only `--project` scopes them to the current repo. If skills seem to only appear in one project, you ran it with `--project` - re-run without that flag.
->
-> **`npm install` is not the same as `quiver install`.** Running `npm install @brijeshc2049/quiver` only downloads the package into a local `node_modules/` - Claude Code does **not** read skills from there. You must run the **`quiver install` command** (via `npx`, as above) to copy the skill folders into `~/.claude/skills`. Using `npx` handles both steps for you and leaves nothing behind.
-
-**Option B - plugin marketplace (native, versioned, no file copying):**
+**Option A - plugin marketplace (recommended: native, versioned, no file copying):**
 
 ```text
 /plugin marketplace add brijeshc/quiver
@@ -47,6 +35,18 @@ npx @brijeshc2049/quiver install ask-me deep-review   # just a few; required cor
 ```
 
 Skills are namespaced as `/quiver:ask-me` and update with `/plugin marketplace update quiver`.
+
+**Option B - CLI from GitHub (short names like `/ask-me`, or only some skills):**
+
+```bash
+npx github:brijeshc/quiver install                       # all skills -> ~/.claude/skills  (GLOBAL, the default)
+npx github:brijeshc/quiver install --project             # -> ./.claude/skills  (this repo only, share via git)
+npx github:brijeshc/quiver install ask-me deep-review    # just a few; required cores are pulled in
+```
+
+> **Global is the default.** Plain `install` places skills in `~/.claude/skills`, where **every** project sees them.
+> Only `--project` scopes them to the current repo.
+> `npx` runs the CLI straight from this repo - there is no npm package to install.
 
 Start (or restart) Claude Code, type `/`, and you'll see the skills.
 Manual `git clone` + copy, subset rules, and troubleshooting: see **[docs/INSTALL.md](docs/INSTALL.md)**.
@@ -164,11 +164,11 @@ More chains in **[docs/USAGE.md](docs/USAGE.md)**.
 
 | Doc | What's in it |
 |---|---|
-| [docs/INSTALL.md](docs/INSTALL.md) | All three install methods, per-OS commands, verification, updating, troubleshooting |
+| [docs/INSTALL.md](docs/INSTALL.md) | All four install methods, per-OS commands, verification, updating, troubleshooting |
 | [docs/USAGE.md](docs/USAGE.md) | Which skill when, chaining recipes, design-suite decision guide |
 | [docs/WRITING-SKILLS.md](docs/WRITING-SKILLS.md) | The authoring contract every Quiver skill is built to - write your own to the same bar |
 | [docs/TESTING.md](docs/TESTING.md) | The live-fire test log: how each skill is verified, with results |
-| [docs/RELEASING.md](docs/RELEASING.md) | How npm publishing is automated (GitHub Actions), and how to cut a release |
+| [docs/RELEASING.md](docs/RELEASING.md) | How releases work (no registry, just a version bump on `main`) |
 
 ## FAQ
 

@@ -1,5 +1,6 @@
 {
   "name": "@brijeshc2049/quiver",
+  "private": true,
   "version": "2.1.0",
   "description": "A curated quiver of composable skills for Claude Code: interviews, audits (security, design, UX, a11y), deep review, debugging, testing, perf, plain-language explanations, plain writing for screens and reports, and a full anti-generic design suite. Installs skill folders into your Claude Code skills directory.",
   "bin": {

@@ -3,7 +3,7 @@
 
 // Quiver CLI - copies skill folders into a Claude Code skills directory.
 // Claude Code discovers skills in ~/.claude/skills, <project>/.claude/skills,
-// and installed plugin dirs; it does not read node_modules. So npm delivers the
+// and installed plugin dirs; it does not read node_modules. So npx delivers the
 // files and this command places them where Claude Code will find them.
 
 const fs = require('fs');
@@ -72,8 +72,8 @@ function fail(msg) {
 const HELP = `quiver - install Claude Code skills from the Quiver collection
 
 Usage:
-  npx @brijeshc2049/quiver install [skills...] [options]
-  npx @brijeshc2049/quiver list
+  npx github:brijeshc/quiver install [skills...] [options]
+  npx github:brijeshc/quiver list
 
 Options:
   -p, --project      Install into ./.claude/skills (this repo) instead of ~/.claude/skills
@@ -83,10 +83,10 @@ Options:
   -h, --help         Show this help
 
 Examples:
-  npx @brijeshc2049/quiver install                 # all skills -> ~/.claude/skills
-  npx @brijeshc2049/quiver install --project        # all skills -> ./.claude/skills
-  npx @brijeshc2049/quiver install ask-me deep-review
-                                                # a subset; required cores are added automatically`;
+  npx github:brijeshc/quiver install               # all skills -> ~/.claude/skills
+  npx github:brijeshc/quiver install --project     # all skills -> ./.claude/skills
+  npx github:brijeshc/quiver install ask-me deep-review
+                                                   # a subset; required cores are added automatically`;
 
 function printList() {
   const skills = allSkills();
