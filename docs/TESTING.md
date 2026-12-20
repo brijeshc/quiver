@@ -43,6 +43,14 @@ Legend: [ ] not run · [x] done.
 - Result:
 - Notes:
 
+### plain-words
+- [ ] Direct: `/plain-words` on a wordy status report -> writes the reader line first, lists the facts with sources, rewrites, reads the final form, and reports every fact changed or cut.
+- [ ] Check: a report with numbers -> loads reports.md; no number changes value; three or more figures in a sentence become a table.
+- [ ] Auto: "this summary is hard to follow, simplify it" -> loads.
+- [ ] Negative: "this reads like AI wrote it" on a clear article -> `readable-prose` loads, not this.
+- Result:
+- Notes:
+
 ---
 
 ## Interview family
@@ -58,6 +66,18 @@ Legend: [ ] not run · [x] done.
 - [ ] Direct: `/design-discussion a real architecture question` -> options with trade-offs + a recommendation each round, challenges your preference, ends with ADR file(s) in `docs/adr/` (or DESIGN.md if you chose it at start).
 - [ ] Check: it asked ADRs-vs-DESIGN.md exactly once, at the start.
 - [ ] Boundary: steer toward "what should the feature do" -> offers `/ask-me`.
+- Result:
+- Notes:
+
+---
+
+## Writing family
+
+### ui-copy
+- [ ] Direct: `/ui-copy` on a real dialog -> runs on the plain-words core with lens.md, reads the code behind each control before describing it, replaces prose with elements where one fits, updates the tests that quote the strings.
+- [ ] Check: zero, one, and many forms are written; no string has a screen or feature as its subject; no colon-joined clauses.
+- [ ] Auto: "the wording on this screen is confusing" -> loads.
+- [ ] Boundary: a flow problem found on the way is routed to `/ux-audit`, not fixed with words.
 - Result:
 - Notes:
 
@@ -81,6 +101,7 @@ Legend: [ ] not run · [x] done.
 ### ux-audit
 - [ ] Direct: `/ux-audit the signup flow` on a real UI -> walks the flow as a first-time user, findings name the confused moment + what the user sees vs needs.
 - [ ] Boundary: findings about contrast/keyboard get routed to `/a11y-audit`, not mixed in.
+- [ ] Check: the report names each screen's job, and flags any link that lands somewhere its words do not promise and any action that can only fail.
 - Result:
 - Notes:
 
@@ -97,6 +118,36 @@ Legend: [ ] not run · [x] done.
 ### deep-review
 - [ ] Direct: `/deep-review` on a branch with known issues -> reads hunt-list.md, findings with evidence + severity emoji, verdict at the end; no style nitpicks.
 - [ ] Auto: "review this PR before I merge" -> loads.
+- [ ] Large: two PRs across two repos -> reads large-reviews.md, slices by behaviour with one slice owning the contract between the repos, and verifies each reviewer's finding against the code before reporting it.
+- [ ] Fix round: "fix what you found" -> reads fix-round.md; each fix starts from a failing test; one push per repo; the PR description gains a review-round section; questions that are the author's are left with a recommendation.
+- Result:
+- Notes:
+
+### research
+- [ ] Direct: `/research` a real question -> restates the question and the decision it feeds, gathers read-only, writes one file from findings-template.md with every finding labelled found, inferred, or unknown.
+- [ ] Check: every number in the answer appears in a finding with its source; nothing was created in a tracker or sent anywhere.
+- [ ] Auto: "look into why signups dropped" -> loads.
+- [ ] Negative: "it's broken" -> `root-cause` loads, not this.
+- Result:
+- Notes:
+
+### visual-check
+- [ ] Direct: `/visual-check` after a UI change -> runs the build under review, walks many/one/none/loading/failed states at 1366 and near 1100, fixes what looks off, cleans up servers and stubs.
+- [ ] Check: nothing was saved over shared data; the report says what was stubbed.
+- [ ] Auto: "check this page in the browser before the PR" -> loads.
+- Result:
+- Notes:
+
+### feedback-round
+- [ ] Direct: `/feedback-round` on a folder of notes or screenshots -> reads all of them first, builds the ledger, groups by cause, asks the giver's decisions in one batch, and reports note by note what they see now.
+- [ ] Check: no note is marked done that was not checked in its final form; the same fault is swept on sibling screens.
+- [ ] Auto: "here are my review comments, work through them" -> loads.
+- Result:
+- Notes:
+
+### data-fix
+- [ ] Direct: `/data-fix` a known wrong-rows case -> proves the count read-only, writes script + rollback + verify from script-shape.md, rehearses all five steps on a scratch copy, and does not run it on shared data.
+- [ ] Auto: say "these rows are wrong in production" WITHOUT the command -> must NOT auto-fire (manual-only).
 - Result:
 - Notes:
 

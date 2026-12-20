@@ -134,6 +134,7 @@ Copy-Item -Recurse quiver/skills/* "$env:USERPROFILE\.claude\skills\"
 |---|---|
 | `ask-me` or `design-discussion` | `interviewing` |
 | `security-audit`, `design-audit`, `ux-audit`, or `a11y-audit` | `auditing` |
+| `ui-copy` or `research` | `plain-words` |
 | any `design-*` style skill | `design-dna` (its rules are the foundation) |
 | everything else | nothing - standalone |
 
@@ -194,13 +195,13 @@ Notes:
 - Plugin (Method 2): run `/reload-plugins`, and remember the namespace - type `/quiver:` to see them.
 
 **A wrapper complains its core is missing.**
-`ask-me`/`design-discussion` invoke `interviewing`; the `*-audit` skills invoke `auditing`.
+`ask-me`/`design-discussion` invoke `interviewing`; the `*-audit` skills invoke `auditing`; `ui-copy` invokes `plain-words`.
 Copy the core folder too (see the pairing table above).
 
 **Claude never auto-invokes a skill that should fire.**
 - Run `/doctor` - with many skills installed, the description listing budget can overflow and drop descriptions; `/doctor` shows whether that's happening.
 - Phrase requests closer to the skill's description, or invoke explicitly with `/skill-name`.
-- `ask-me`, `design-discussion`, `ship`, `handoff`, `to-issues`, and `to-prd` are manual-only **by design** (`disable-model-invocation: true`) - Claude will never fire them on its own.
+- `ask-me`, `design-discussion`, `ship`, `handoff`, `to-issues`, `to-prd`, and `data-fix` are manual-only **by design** (`disable-model-invocation: true`) - Claude will never fire them on its own.
 
 **A skill fires too often.**
 Add `disable-model-invocation: true` to its frontmatter, or disable it without editing files via `skillOverrides` in settings (the `/skills` menu can write this for you: highlight the skill, press Space to cycle, Enter to save).

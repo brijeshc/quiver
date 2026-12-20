@@ -11,7 +11,7 @@
     {
       "name": "quiver",
       "source": "./",
-      "description": "A curated quiver of composable skills for Claude Code: interviews (requirements + architecture sparring), audits (security, design, UX, a11y), deep review, debugging, testing, perf, plain-language explanations, and a full anti-generic design suite.",
+      "description": "A curated quiver of composable skills for Claude Code: interviews (requirements + architecture sparring), audits (security, design, UX, a11y), deep review, debugging, testing, perf, plain-language explanations, plain writing for screens and reports, and a full anti-generic design suite.",
       "category": "productivity",
       "tags": ["skills", "code-review", "design", "performance", "readability", "testing"]
     }

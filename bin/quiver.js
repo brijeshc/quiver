@@ -12,10 +12,10 @@ const path = require('path');
 
 const SKILLS_SRC = path.join(__dirname, '..', 'skills');
 
-// The three core skills that wrappers invoke. If a selected skill's SKILL.md
+// The core skills that wrappers invoke. If a selected skill's SKILL.md
 // references one of these, we pull the core in too (a wrapper without its core
 // fails visibly). Derived by scanning, so new wrappers need no CLI change.
-const CORES = ['interviewing', 'auditing', 'design-dna'];
+const CORES = ['interviewing', 'auditing', 'design-dna', 'plain-words'];
 
 function allSkills() {
   return fs
