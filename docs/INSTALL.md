@@ -1,11 +1,11 @@
 # Installing Quiver
 
-Four ways to install, depending on how you want to use it. If unsure, use **Method 1 (npm)**.
+Four ways to install, depending on how you want to use it. If unsure, use **Method 1 (plugin)**.
 
 | Method | Skill names | Scope | Updates | Best for |
 |---|---|---|---|---|
-| 1. npm CLI | `/ask-me` | All your projects (or one, with `--project`) | re-run `npx @brijeshc2049/quiver install` | Most people - one cross-platform command |
-| 2. Plugin marketplace | `/quiver:ask-me` | Wherever enabled | `/plugin marketplace update` | Native, versioned, zero file copying |
+| 1. Plugin marketplace | `/quiver:ask-me` | Wherever enabled | `/plugin marketplace update quiver` | Most people - native, versioned, zero file copying |
+| 2. CLI from GitHub | `/ask-me` | All your projects (or one, with `--project`) | re-run `npx github:brijeshc/quiver install` | Short names, or only some skills |
 | 3. Personal copy | `/ask-me` | All your projects | `git pull` + re-copy | Editing skills locally |
 | 4. Project copy | `/ask-me` | One project (and teammates via git) | committed with the repo | Teams standardizing a repo |
 
@@ -14,66 +14,11 @@ Four ways to install, depending on how you want to use it. If unsure, use **Meth
 
 ---
 
-## Method 1 - npm CLI (recommended)
-
-One cross-platform command, no `git clone`, no OS-specific copy syntax.
-Requires Node.js 16.7+.
-
-```bash
-npx @brijeshc2049/quiver install            # all skills -> ~/.claude/skills  (GLOBAL, the default)
-npx @brijeshc2049/quiver install --project  # all skills -> ./.claude/skills  (this repo only, commit it)
-```
-
-**Global vs. project - what actually happens:**
-
-| You run… | Skills land in | Visible in |
-|---|---|---|
-| `npx @brijeshc2049/quiver install` | `~/.claude/skills` (`%USERPROFILE%\.claude\skills` on Windows) | **every** project |
-| `npx @brijeshc2049/quiver install --project` | `./.claude/skills` under the current directory | that one repo (and teammates, if committed) |
-
-Global is the default - you do **not** pass a flag to install globally. If skills only show up in a single project, you ran it with `--project`; re-run without that flag.
-
-**`npm install` ≠ `quiver install`.**
-Running `npm install @brijeshc2049/quiver` only downloads the package into a local `node_modules/`, and Claude Code does **not** read skills from `node_modules`.
-The step that actually places skills is the **`quiver install` command**, which copies the skill folders into your Claude Code skills directory.
-Running it through `npx` (as above) does both - fetch and place - and leaves no global npm install behind.
-
-**Only want some skills?** Name them; required cores are pulled in automatically, so you never end up with a wrapper missing its core:
-
-```bash
-npx @brijeshc2049/quiver install ask-me design-mood deep-review
-# -> also installs: interviewing (for ask-me), design-dna (for design-mood)
-```
-
-Useful flags:
-
-| Flag | Effect |
-|---|---|
-| `--project`, `-p` | Install into `./.claude/skills` instead of `~/.claude/skills` |
-| `--dir <path>` | Install into an explicit directory |
-| `--dry-run`, `-n` | Show what would be copied, change nothing |
-| `list` | `npx @brijeshc2049/quiver list` - print all skills (cores marked `*`) |
-
-### Update
-
-Re-run the same command; existing skill folders are replaced with the current version.
-
-```bash
-npx @brijeshc2049/quiver@latest install
-```
-
-> Maintainer note: new versions are published to npm automatically by GitHub Actions on a version bump - see [docs/RELEASING.md](RELEASING.md).
-
-### Uninstall
-
-Delete the skill folders from `~/.claude/skills/` (each Quiver skill is one folder). There is nothing else to remove - `npx` leaves no global install behind.
-
----
-
-## Method 2 - Plugin install (marketplace)
+## Method 1 - Plugin install (recommended)
 
 Installs Quiver as a versioned plugin - **native to Claude Code, with no file copying at all**.
 Skills are namespaced (`/quiver:ask-me`), which prevents any name collisions and gives you clean updates.
+The plugin installs every skill; to pick only some, use Method 2.
 
 Inside Claude Code:
 
@@ -97,6 +42,19 @@ Invoke skills as `/quiver:ask-me`, `/quiver:design-mood calm`, etc.
 /plugin uninstall quiver
 ```
 
+### Share with your team
+
+Commit this to the project's `.claude/settings.json`, and teammates are offered the plugin when they trust the repo:
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "quiver": { "source": { "source": "github", "repo": "brijeshc/quiver" } }
+  },
+  "enabledPlugins": { "quiver@quiver": true }
+}
+```
+
 ### Try it without installing
 
 From a local clone, load the plugin for one session:
@@ -104,6 +62,63 @@ From a local clone, load the plugin for one session:
 ```bash
 claude --plugin-dir ./quiver
 ```
+
+---
+
+## Method 2 - CLI from GitHub
+
+One cross-platform command that copies skill folders into your Claude Code skills directory, so you get short names (`/ask-me`) and can install only some skills.
+`npx` runs the CLI straight from this GitHub repository - there is no npm package to install.
+Requires Node.js 16.7+ and access to github.com.
+
+```bash
+npx github:brijeshc/quiver install            # all skills -> ~/.claude/skills  (GLOBAL, the default)
+npx github:brijeshc/quiver install --project  # all skills -> ./.claude/skills  (this repo only, commit it)
+```
+
+**Global vs. project - what actually happens:**
+
+| You run… | Skills land in | Visible in |
+|---|---|---|
+| `npx github:brijeshc/quiver install` | `~/.claude/skills` (`%USERPROFILE%\.claude\skills` on Windows) | **every** project |
+| `npx github:brijeshc/quiver install --project` | `./.claude/skills` under the current directory | that one repo (and teammates, if committed) |
+
+Global is the default - you do **not** pass a flag to install globally.
+If skills only show up in a single project, you ran it with `--project`; re-run without that flag.
+
+**Only want some skills?** Name them; required cores are pulled in automatically, so you never end up with a wrapper missing its core:
+
+```bash
+npx github:brijeshc/quiver install ask-me design-mood deep-review
+# -> also installs: interviewing (for ask-me), design-dna (for design-mood)
+```
+
+**Want a fixed version?** Add a release tag: `npx github:brijeshc/quiver#v2.1.0 install`.
+
+Useful flags:
+
+| Flag | Effect |
+|---|---|
+| `--project`, `-p` | Install into `./.claude/skills` instead of `~/.claude/skills` |
+| `--dir <path>` | Install into an explicit directory |
+| `--dry-run`, `-n` | Show what would be copied, change nothing |
+| `list` | `npx github:brijeshc/quiver list` - print all skills (cores marked `*`) |
+
+### Update
+
+Re-run the same command; it fetches the current version from GitHub and replaces existing skill folders.
+
+```bash
+npx github:brijeshc/quiver install
+```
+
+> **Coming from the npm package?** `@brijeshc2049/quiver` on npm is deprecated and stays at `2.0.0`.
+> Use the commands above instead; they install into the same folders.
+
+### Uninstall
+
+Delete the skill folders from `~/.claude/skills/` (each Quiver skill is one folder).
+There is nothing else to remove - `npx` leaves no global install behind.
 
 ---
 
@@ -170,7 +185,7 @@ Delete the skill folders from `~/.claude/skills/` (each Quiver skill is one fold
 ## Method 4 - Project copy (share with your team)
 
 Same as Method 3, but into the project's `.claude/skills/` directory, committed to version control.
-(Or just use `npx @brijeshc2049/quiver install --project` from Method 1, which does the copy for you.)
+(Or just use `npx github:brijeshc/quiver install --project` from Method 2, which does the copy for you.)
 Everyone who clones the repo gets the skills.
 
 ```bash
@@ -190,9 +205,9 @@ Notes:
 ## Troubleshooting
 
 **Skills don't appear in the `/` menu.**
-- Copy-based installs (Methods 1, 3, 4): confirm the layout is `skills-dir/<skill-name>/SKILL.md` - e.g. `~/.claude/skills/ask-me/SKILL.md`. A nested `~/.claude/skills/skills/ask-me/` (double `skills`) is the most common manual-copy mistake.
+- Copy-based installs (Methods 2, 3, 4): confirm the layout is `skills-dir/<skill-name>/SKILL.md` - e.g. `~/.claude/skills/ask-me/SKILL.md`. A nested `~/.claude/skills/skills/ask-me/` (double `skills`) is the most common manual-copy mistake.
 - If the top-level skills directory was created fresh, restart Claude Code once.
-- Plugin (Method 2): run `/reload-plugins`, and remember the namespace - type `/quiver:` to see them.
+- Plugin (Method 1): run `/reload-plugins`, and remember the namespace - type `/quiver:` to see them.
 
 **A wrapper complains its core is missing.**
 `ask-me`/`design-discussion` invoke `interviewing`; the `*-audit` skills invoke `auditing`; `ui-copy` invokes `plain-words`.
