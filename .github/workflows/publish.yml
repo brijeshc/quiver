@@ -38,12 +38,14 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          # Node 24 bundles npm 11.x, which already meets the npm >= 11.5.1 needed
+          # for Trusted Publishing and --provenance. Do not `npm install -g npm@latest`:
+          # new npm majors drop old Node versions and break this job without warning.
+          node-version: '24'
           registry-url: 'https://registry.npmjs.org'
 
-      # Trusted Publishing and --provenance require a recent npm (>= 11.5.1).
-      - name: Update npm
-        run: npm install -g npm@latest
+      - name: Show toolchain versions
+        run: node --version && npm --version
 
       - name: Read package name and version
         id: pkg
